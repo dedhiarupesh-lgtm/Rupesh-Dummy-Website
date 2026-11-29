@@ -1,0 +1,17 @@
+{
+  "name": "promenade-tales",
+  "version": "1.0.0",
+  "description": "Rupesh Dummy Website — Full-stack holiday packages, itineraries, booking engine, and admin dashboard",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed": "node server/seed.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

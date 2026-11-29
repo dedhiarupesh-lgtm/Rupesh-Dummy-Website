@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: rupesh-dummy-website
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_SEED_PASSWORD
+        value: Promenade2026!
+      - key: DB_PATH
+        value: /app/data/promenade.db
