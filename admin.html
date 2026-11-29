@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rupesh Dummy Website — Agency Admin Dashboard</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="admin-shell">
+  <!-- Login Gate -->
+  <div id="adminLoginView" class="admin-login-wrap">
+    <div class="admin-login-card">
+      <div class="brand" style="margin-bottom: 0.75rem;">
+        <span class="brand-mark">RD</span>
+        <span>Rupesh Dummy Website</span>
+      </div>
+      <h1 style="font-family: var(--font-serif); font-size: 2rem; margin: 0 0 0.3rem;">Agency Admin Portal</h1>
+      <p style="font-size: 0.9rem; color: var(--ink-muted); margin: 0 0 1.3rem;">
+        Sign in to manage tour packages, day-by-day itineraries, bookings, journal stories, and guest reviews.
+      </p>
+
+      <form id="adminLoginForm" class="form-grid">
+        <div class="form-group full">
+          <label for="loginEmail">Admin Email</label>
+          <input id="loginEmail" type="email" class="input-control" required placeholder="admin@promenadetales.com" />
+        </div>
+        <div class="form-group full">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" class="input-control" required placeholder="••••••••••••" />
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn btn-primary" id="loginSubmitBtn">Sign In to Dashboard</button>
+        </div>
+      </form>
+
+      <div style="margin-top: 1.2rem; padding: 0.9rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); font-size: 0.83rem;">
+        <div><strong>Demo Agency Admin:</strong></div>
+        <div style="color: var(--ink-muted); margin: 0.25rem 0 0.6rem;">
+          Email: <code>admin@promenadetales.com</code><br />
+          Password: <code>Promenade2026!</code>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="fillDemoBtn">Fill Demo Credentials</button>
+        <a href="/" class="btn btn-outline btn-sm" style="margin-left: 0.35rem;">Back to Website</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authenticated Dashboard -->
+  <div id="adminDashboardView" style="display: none;">
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="/admin" class="brand">
+          <span class="brand-mark">RD</span>
+          <span>Rupesh Dummy Website <small style="font-family: var(--font-sans); font-size: 0.78rem; color: var(--accent);">Admin</small></span>
+        </a>
+        <div class="nav-actions">
+          <span id="adminIdentity" style="font-size: 0.86rem; color: var(--ink-muted); font-weight: 600;"></span>
+          <a href="/" class="btn btn-outline btn-sm">View Live Site</a>
+          <button type="button" class="btn btn-dark btn-sm" id="adminLogoutBtn">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container" style="padding: 2rem 0 4rem;">
+      <div class="kpi-grid" id="adminKpis"></div>
+
+      <div class="admin-tabs">
+        <button type="button" class="filter-pill active" data-admin-tab="bookings">Bookings & Inquiries</button>
+        <button type="button" class="filter-pill" data-admin-tab="packages">Packages & Itineraries</button>
+        <button type="button" class="filter-pill" data-admin-tab="journal">Travel Journal</button>
+        <button type="button" class="filter-pill" data-admin-tab="testimonials">Testimonials</button>
+      </div>
+
+      <!-- Bookings Tab -->
+      <section class="admin-panel" id="tab-bookings">
+        <div class="filter-toolbar" style="margin-bottom: 1rem;">
+          <h2 style="font-family: var(--font-serif); margin: 0; font-size: 1.7rem;">Reservations & Inquiries</h2>
+          <div class="filter-selects">
+            <input id="adminBookingSearch" type="text" class="select-control" placeholder="Search ref, guest, email..." />
+            <select id="adminBookingStatusFilter" class="select-control">
+              <option value="All">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="In Review">In Review</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Ref & Created</th>
+                <th>Traveler</th>
+                <th>Package & Departure</th>
+                <th>Est. Value</th>
+                <th>Status & Concierge Notes</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminBookingsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Packages Tab -->
+      <section class="admin-panel" id="tab-packages" style="display: none;">
+        <div class="filter-toolbar" style="margin-bottom: 1rem;">
+          <h2 style="font-family: var(--font-serif); margin: 0; font-size: 1.7rem;">Holiday Packages & Itineraries</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="newPackageBtn">+ Add Holiday Package</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Tour Package</th>
+                <th>Region & Style</th>
+                <th>Duration & Price</th>
+                <th>Itinerary</th>
+                <th>Visibility</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminPackagesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Journal Tab -->
+      <section class="admin-panel" id="tab-journal" style="display: none;">
+        <div class="filter-toolbar" style="margin-bottom: 1rem;">
+          <h2 style="font-family: var(--font-serif); margin: 0; font-size: 1.7rem;">Travel Journal Articles</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="newJournalBtn">+ Publish New Story</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Title & Destination</th>
+                <th>Category</th>
+                <th>Author & Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminJournalBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Testimonials Tab -->
+      <section class="admin-panel" id="tab-testimonials" style="display: none;">
+        <div class="filter-toolbar" style="margin-bottom: 1rem;">
+          <h2 style="font-family: var(--font-serif); margin: 0; font-size: 1.7rem;">Traveler Reviews Moderation</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Guest</th>
+                <th>Package & Rating</th>
+                <th>Review Quote</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminTestimonialsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Package Editor Modal -->
+  <div class="modal-backdrop" id="packageEditorModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" style="padding: 1.8rem;">
+      <button type="button" class="modal-close" data-close-modal="packageEditorModal" style="margin: 0;">×</button>
+      <h2 id="pkgEditorTitle" style="font-family: var(--font-serif); margin: 0 0 1rem;">Add Holiday Package</h2>
+      <form id="packageEditorForm" class="form-grid">
+        <input type="hidden" id="pkgEditId" />
+        <div class="form-group full">
+          <label for="pkgTitle">Package Title *</label>
+          <input id="pkgTitle" type="text" class="input-control" required placeholder="e.g., Greek Islands & Santorini Sail" />
+        </div>
+        <div class="form-group">
+          <label for="pkgDestination">Destination *</label>
+          <input id="pkgDestination" type="text" class="input-control" required placeholder="Athens, Paros & Santorini, Greece" />
+        </div>
+        <div class="form-group">
+          <label for="pkgRegion">Region</label>
+          <select id="pkgRegion" class="input-control">
+            <option value="Europe">Europe</option>
+            <option value="Asia">Asia</option>
+            <option value="Americas">Americas</option>
+            <option value="Africa & Middle East">Africa & Middle East</option>
+            <option value="Oceania">Oceania</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="pkgCategory">Trip Style</label>
+          <select id="pkgCategory" class="input-control">
+            <option value="Cultural & Heritage">Cultural & Heritage</option>
+            <option value="Beach & Island">Beach & Island</option>
+            <option value="Alpine & Adventure">Alpine & Adventure</option>
+            <option value="Luxury Rail & Cruise">Luxury Rail & Cruise</option>
+            <option value="Family Holiday">Family Holiday</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="pkgBadge">Badge Label</label>
+          <input id="pkgBadge" type="text" class="input-control" placeholder="Best Seller / New Season" />
+        </div>
+        <div class="form-group">
+          <label for="pkgDuration">Duration (Days) *</label>
+          <input id="pkgDuration" type="number" min="1" max="45" value="7" class="input-control" required />
+        </div>
+        <div class="form-group">
+          <label for="pkgPrice">Price Per Guest (USD) *</label>
+          <input id="pkgPrice" type="number" min="100" value="2850" class="input-control" required />
+        </div>
+        <div class="form-group full">
+          <label for="pkgHeroImage">Cover Image URL</label>
+          <input id="pkgHeroImage" type="url" class="input-control" placeholder="https://images.unsplash.com/..." />
+        </div>
+        <div class="form-group full">
+          <label for="pkgSummary">Package Summary *</label>
+          <textarea id="pkgSummary" rows="2" class="input-control" required></textarea>
+        </div>
+        <div class="form-group full">
+          <label for="pkgHighlights">Highlights (one per line)</label>
+          <textarea id="pkgHighlights" rows="3" class="input-control" placeholder="Sunset catamaran cruise in Santorini&#10;Private Acropolis guided walk"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="pkgInclusions">Inclusions (one per line)</label>
+          <textarea id="pkgInclusions" rows="3" class="input-control"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="pkgExclusions">Exclusions (one per line)</label>
+          <textarea id="pkgExclusions" rows="3" class="input-control"></textarea>
+        </div>
+
+        <div class="form-group full">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+            <label style="margin:0;">Day-by-Day Itinerary</label>
+            <button type="button" class="btn btn-outline btn-sm" id="addItineraryDayBtn">+ Add Day</button>
+          </div>
+          <div id="itineraryEditorList" style="display:grid; gap:0.75rem;"></div>
+        </div>
+
+        <div class="form-group">
+          <label><input type="checkbox" id="pkgFeatured" /> Mark as Featured Tour</label>
+        </div>
+        <div class="form-group">
+          <label><input type="checkbox" id="pkgActive" checked /> Published (Visible on Storefront)</label>
+        </div>
+
+        <div class="form-group full">
+          <button type="submit" class="btn btn-primary">Save Holiday Package</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Journal Editor Modal -->
+  <div class="modal-backdrop" id="journalEditorModal" aria-hidden="true">
+    <div class="modal-dialog narrow" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal="journalEditorModal" style="margin: 0;">×</button>
+      <h2 style="font-family: var(--font-serif); margin: 0 0 1rem;">Publish Travel Journal Story</h2>
+      <form id="journalEditorForm" class="form-grid">
+        <div class="form-group full">
+          <label for="jTitle">Headline *</label>
+          <input id="jTitle" type="text" class="input-control" required />
+        </div>
+        <div class="form-group">
+          <label for="jCategory">Category</label>
+          <input id="jCategory" type="text" class="input-control" value="Destination Guide" />
+        </div>
+        <div class="form-group">
+          <label for="jDestination">Destination *</label>
+          <input id="jDestination" type="text" class="input-control" required placeholder="e.g., Kyoto, Japan" />
+        </div>
+        <div class="form-group full">
+          <label for="jCover">Cover Image URL</label>
+          <input id="jCover" type="url" class="input-control" placeholder="https://images.unsplash.com/..." />
+        </div>
+        <div class="form-group full">
+          <label for="jExcerpt">Short Excerpt *</label>
+          <textarea id="jExcerpt" rows="2" class="input-control" required></textarea>
+        </div>
+        <div class="form-group full">
+          <label for="jContent">Full Story *</label>
+          <textarea id="jContent" rows="5" class="input-control" required></textarea>
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn btn-primary">Publish Story</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

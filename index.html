@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rupesh Dummy Website — Curated Holiday Packages & Bespoke Travel</title>
+  <meta name="description" content="Rupesh Dummy Website — Curated international holiday packages, day-by-day tour itineraries, bespoke trip planning, and 24/7 concierge booking across Europe, Asia, the Americas, Morocco, and New Zealand." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Rupesh Dummy Website — Curated Holiday Packages & Bespoke Travel" />
+  <meta property="og:description" content="Explore handcrafted holiday packages, day-by-day itineraries, and bespoke travel planning." />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TravelAgency",
+      "name": "Rupesh Dummy Website",
+      "description": "All-in-one holiday packages, day-by-day itineraries, and bespoke travel concierge.",
+      "email": "concierge@rupeshdummywebsite.com"
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polygon points="14.5 9.5 12 16 9.5 9.5 16 12 14.5 9.5" fill="currentColor"></polygon>
+          </svg>
+        </span>
+        <span>Rupesh Dummy Website</span>
+      </a>
+
+      <nav class="nav-links" id="mainNav">
+        <a href="#packages">Packages</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#testimonials">Stories</a>
+        <a href="#journal">Travel Journal</a>
+        <a href="#book">Plan a Trip</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline btn-sm" id="openTrackModalBtn" type="button">Track Booking</button>
+        <a href="/admin" class="btn btn-dark btn-sm">Admin Portal</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Showcase -->
+    <section class="hero">
+      <img
+        class="hero-bg"
+        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=80"
+        alt="Sunlit coastal bay at golden hour"
+      />
+      <div class="container hero-inner">
+        <div>
+          <span class="hero-eyebrow">All-in-One Holiday Agency & Concierge</span>
+          <h1>Journeys Written in Golden Light</h1>
+          <p class="hero-sub">
+            Discover handcrafted holiday packages across Europe, Asia, the Americas, Morocco, and New Zealand—complete with day-by-day itineraries, handpicked boutique stays, and effortless concierge booking.
+          </p>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>45+</strong>
+              <span>Curated Destinations</span>
+            </div>
+            <div class="hero-stat">
+              <strong>98.4%</strong>
+              <span>Guest Satisfaction</span>
+            </div>
+            <div class="hero-stat">
+              <strong>24/7</strong>
+              <span>Local Travel Hosts</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="hero-search-bar" id="heroSearchForm">
+          <div class="search-field">
+            <label for="heroSearchInput">Where to next?</label>
+            <input id="heroSearchInput" type="text" placeholder="Amalfi, Kyoto, Patagonia, Bali..." />
+          </div>
+          <div class="search-field">
+            <label for="heroRegionSelect">Region</label>
+            <select id="heroRegionSelect">
+              <option value="All">All Regions</option>
+              <option value="Europe">Europe</option>
+              <option value="Asia">Asia</option>
+              <option value="Americas">Americas</option>
+              <option value="Africa & Middle East">Africa & Middle East</option>
+              <option value="Oceania">Oceania</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label for="heroCategorySelect">Trip Style</label>
+            <select id="heroCategorySelect">
+              <option value="All">All Styles</option>
+              <option value="Cultural & Heritage">Cultural & Heritage</option>
+              <option value="Beach & Island">Beach & Island</option>
+              <option value="Alpine & Adventure">Alpine & Adventure</option>
+              <option value="Luxury Rail & Cruise">Luxury Rail & Cruise</option>
+              <option value="Family Holiday">Family Holiday</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Explore Tours</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Curated Packages & Destination Filters -->
+    <section class="section" id="packages">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Curated Collections</div>
+            <h2>Signature Holiday Packages</h2>
+            <p class="section-lead">Filter by region, style, or budget and open any tour for its complete day-by-day itinerary breakdown.</p>
+          </div>
+          <a href="#book" class="btn btn-outline">Need a Custom Itinerary?</a>
+        </div>
+
+        <div class="region-strip" id="regionStrip">
+          <button type="button" class="region-chip active" data-region="All">
+            <strong>All Destinations</strong>
+            <span>Worldwide</span>
+          </button>
+          <button type="button" class="region-chip" data-region="Europe">
+            <strong>Europe</strong>
+            <span>Italy, Alps & More</span>
+          </button>
+          <button type="button" class="region-chip" data-region="Asia">
+            <strong>Asia</strong>
+            <span>Japan & Indonesia</span>
+          </button>
+          <button type="button" class="region-chip" data-region="Americas">
+            <strong>Americas</strong>
+            <span>Patagonia & Andes</span>
+          </button>
+          <button type="button" class="region-chip" data-region="Africa & Middle East">
+            <strong>Africa & ME</strong>
+            <span>Morocco & Sahara</span>
+          </button>
+          <button type="button" class="region-chip" data-region="Oceania">
+            <strong>Oceania</strong>
+            <span>New Zealand</span>
+          </button>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="pill-group" id="categoryPills">
+            <button type="button" class="filter-pill active" data-category="All">All Styles</button>
+            <button type="button" class="filter-pill" data-category="Cultural & Heritage">Cultural & Heritage</button>
+            <button type="button" class="filter-pill" data-category="Beach & Island">Beach & Island</button>
+            <button type="button" class="filter-pill" data-category="Alpine & Adventure">Alpine & Adventure</button>
+            <button type="button" class="filter-pill" data-category="Luxury Rail & Cruise">Luxury Rail & Cruise</button>
+            <button type="button" class="filter-pill" data-category="Family Holiday">Family Holiday</button>
+          </div>
+
+          <div class="filter-selects">
+            <select id="maxPriceSelect" class="select-control" aria-label="Filter by budget">
+              <option value="">Any Budget</option>
+              <option value="2500">Up to $2,500</option>
+              <option value="3500">Up to $3,500</option>
+              <option value="4500">Up to $4,500</option>
+            </select>
+            <select id="sortSelect" class="select-control" aria-label="Sort packages">
+              <option value="featured">Sort: Featured</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="duration_asc">Duration: Shortest First</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="packagesGrid" class="packages-grid">
+          <p>Loading curated holiday packages...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking & Custom Inquiry -->
+    <section class="section section-soft" id="book">
+      <div class="container booking-grid">
+        <aside class="booking-aside">
+          <div class="eyebrow" style="color: #f6cf7f;">Concierge Reservation</div>
+          <h3>Reserve Your Tour or Request a Custom Holiday</h3>
+          <p style="opacity: 0.88;">
+            Submit a reservation inquiry with zero upfront payment. Receive an instant booking reference code (`PT-XXXXXX`) and a tailored confirmation from our travel designers within 24 hours.
+          </p>
+          <ul class="booking-perks">
+            <li><span class="perk-dot">1</span><span>Flexible date holds & transparent per-traveler pricing</span></li>
+            <li><span class="perk-dot">2</span><span>Boutique hotels, private transfers & skip-the-line passes</span></li>
+            <li><span class="perk-dot">3</span><span>Dietary, honeymoon, & family rooming customizations</span></li>
+            <li><span class="perk-dot">4</span><span>Live status tracking anytime with your reference code</span></li>
+          </ul>
+          <div class="estimate-box">
+            <small>Estimated Trip Total</small>
+            <strong id="liveEstimateTotal">$6,500</strong>
+            <div id="liveEstimateNote" style="font-size: 0.82rem; opacity: 0.85; margin-top: 0.25rem;">
+              2 travelers × Curated package rate
+            </div>
+          </div>
+        </aside>
+
+        <div class="booking-form-card">
+          <div class="mode-tabs" role="tablist">
+            <button type="button" class="mode-tab active" data-mode="package" id="modePackageBtn">Book a Package</button>
+            <button type="button" class="mode-tab" data-mode="custom" id="modeCustomBtn">Bespoke Custom Trip</button>
+          </div>
+
+          <form id="bookingForm" class="form-grid">
+            <div class="form-group full" id="packageSelectGroup">
+              <label for="bookingPackageSelect">Selected Holiday Package</label>
+              <select id="bookingPackageSelect" class="input-control"></select>
+            </div>
+
+            <div class="form-group full" id="customDestGroup" style="display: none;">
+              <label for="customDestinationInput">Dream Destinations & Duration</label>
+              <input id="customDestinationInput" type="text" class="input-control" placeholder="e.g., 10 days in Greece & Amalfi Coast" />
+            </div>
+
+            <div class="form-group">
+              <label for="customerName">Full Name *</label>
+              <input id="customerName" type="text" class="input-control" required placeholder="Your full name" />
+            </div>
+
+            <div class="form-group">
+              <label for="customerEmail">Email Address *</label>
+              <input id="customerEmail" type="email" class="input-control" required placeholder="you@example.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="customerPhone">Phone / WhatsApp *</label>
+              <input id="customerPhone" type="tel" class="input-control" required placeholder="+1 (555) 234-5678" />
+            </div>
+
+            <div class="form-group">
+              <label for="travelDate">Preferred Departure Date *</label>
+              <input id="travelDate" type="date" class="input-control" required />
+            </div>
+
+            <div class="form-group">
+              <label for="travelersCount">Number of Travelers</label>
+              <input id="travelersCount" type="number" min="1" max="30" value="2" class="input-control" />
+            </div>
+
+            <div class="form-group">
+              <label for="roomPreference">Rooming Preference</label>
+              <select id="roomPreference" class="input-control">
+                <option value="Deluxe Double">Deluxe Double</option>
+                <option value="Twin / Two Beds">Twin / Two Beds</option>
+                <option value="Family Connecting Suite">Family Connecting Suite</option>
+                <option value="Honeymoon Private Suite">Honeymoon Private Suite</option>
+              </select>
+            </div>
+
+            <div class="form-group full" id="budgetTierGroup" style="display: none;">
+              <label for="budgetTierSelect">Comfort & Stay Tier</label>
+              <select id="budgetTierSelect" class="input-control">
+                <option value="Curated Comfort">Curated Comfort (~$2,200 / guest)</option>
+                <option value="Signature Luxury">Signature Luxury (~$3,800 / guest)</option>
+                <option value="Bespoke Ultra-Luxury">Bespoke Ultra-Luxury (~$5,600 / guest)</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="specialRequests">Special Occasions, Dietary Notes, or Pace Preferences</label>
+              <textarea id="specialRequests" rows="3" class="input-control" placeholder="Anniversary dinner, vegetarian meals, extra days in Kyoto..."></textarea>
+            </div>
+
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary" id="submitBookingBtn">Submit Booking Request</button>
+            </div>
+          </form>
+
+          <div id="bookingReceipt" class="receipt-card" style="display: none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Photo Gallery -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Visual Postcards</div>
+            <h2>Moments Along the Journey</h2>
+            <p class="section-lead">Click any photograph to view full screen and explore destinations captured by our travelers and hosts.</p>
+          </div>
+          <div class="pill-group" id="galleryPills">
+            <button type="button" class="filter-pill active" data-gallery-cat="All">All</button>
+            <button type="button" class="filter-pill" data-gallery-cat="Coastal">Coastal</button>
+            <button type="button" class="filter-pill" data-gallery-cat="Mountains">Mountains</button>
+            <button type="button" class="filter-pill" data-gallery-cat="Culture">Culture</button>
+            <button type="button" class="filter-pill" data-gallery-cat="Stays">Stays</button>
+          </div>
+        </div>
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- Traveler Testimonials -->
+    <section class="section section-sage" id="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Traveler Voices</div>
+            <h2>Stories From Recent Guests</h2>
+            <p class="section-lead">Verified feedback from families, honeymooners, and solo explorers who traveled with Rupesh Dummy Website.</p>
+          </div>
+          <button type="button" class="btn btn-dark" id="toggleReviewFormBtn">Share Your Story</button>
+        </div>
+
+        <form id="reviewForm" class="booking-form-card" style="display: none; margin-bottom: 2rem;">
+          <h3 style="font-family: var(--font-serif); margin-top: 0;">Submit a Traveler Review</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="revName">Your Name *</label>
+              <input id="revName" type="text" class="input-control" required placeholder="e.g., Priya Nair" />
+            </div>
+            <div class="form-group">
+              <label for="revLocation">City & Country *</label>
+              <input id="revLocation" type="text" class="input-control" required placeholder="e.g., Toronto, Canada" />
+            </div>
+            <div class="form-group">
+              <label for="revPackage">Tour Package</label>
+              <input id="revPackage" type="text" class="input-control" placeholder="e.g., Kyoto Zen Trails" />
+            </div>
+            <div class="form-group">
+              <label for="revRating">Rating</label>
+              <select id="revRating" class="input-control">
+                <option value="5">5 Stars — Exceptional</option>
+                <option value="4">4 Stars — Great</option>
+                <option value="3">3 Stars — Good</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="revQuote">Your Experience *</label>
+              <textarea id="revQuote" rows="3" class="input-control" required placeholder="Share your favorite moments, guides, or stays..."></textarea>
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">Submit Review</button>
+            </div>
+          </div>
+        </form>
+
+        <div id="testimonialsGrid" class="testimonials-grid"></div>
+      </div>
+    </section>
+
+    <!-- Travel Journal / Blog -->
+    <section class="section" id="journal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Editorial Dispatch</div>
+            <h2>The Rupesh Dummy Website Travel Journal</h2>
+            <p class="section-lead">Destination essays, seasonal packing guides, and insider tips written by our regional specialists.</p>
+          </div>
+        </div>
+        <div id="journalGrid" class="journal-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="color: #fff; margin-bottom: 0.7rem;">
+            <span class="brand-mark">RD</span>
+            <span>Rupesh Dummy Website</span>
+          </div>
+          <p style="font-size: 0.9rem; max-width: 36ch; opacity: 0.8;">
+            Boutique holiday packages, rail journeys, and tailor-made cultural escapes crafted with local hosts across six continents.
+          </p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#packages">Holiday Packages</a></li>
+            <li><a href="#gallery">Photo Gallery</a></li>
+            <li><a href="#testimonials">Traveler Reviews</a></li>
+            <li><a href="#journal">Travel Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Guest Services</h4>
+          <ul class="footer-links">
+            <li><a href="#book">Request a Quote</a></li>
+            <li><a href="#" id="footerTrackLink">Track My Booking</a></li>
+            <li><a href="/admin">Agency Admin Portal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Concierge Desk</h4>
+          <ul class="footer-links">
+            <li>concierge@rupeshdummywebsite.com</li>
+            <li>+1 (800) 555-0199</li>
+            <li>Mon–Sun · 24h On-Trip Support</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Rupesh Dummy Website. All rights reserved.</span>
+        <span>Full-Stack SQLite + Express Storefront & Admin</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Package Itinerary Modal -->
+  <div class="modal-backdrop" id="packageModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal="packageModal" aria-label="Close">×</button>
+      <div id="packageModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Journal Article Modal -->
+  <div class="modal-backdrop" id="journalModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal="journalModal" aria-label="Close">×</button>
+      <div id="journalModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" aria-hidden="true">
+    <div class="modal-dialog narrow" style="padding: 0; overflow: hidden;" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal="lightboxModal" aria-label="Close">×</button>
+      <div id="lightboxModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Booking Tracker Modal -->
+  <div class="modal-backdrop" id="trackModal" aria-hidden="true">
+    <div class="modal-dialog narrow" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal="trackModal" aria-label="Close" style="margin: 0;">×</button>
+      <h3 style="font-family: var(--font-serif); font-size: 1.9rem; margin: 0 0 0.4rem;">Track Your Booking</h3>
+      <p style="font-size: 0.9rem; color: var(--ink-muted); margin-top: 0;">Enter your Rupesh Dummy Website reference code (e.g., <code>PT-482910</code>) and email address.</p>
+      <form id="trackForm" class="form-grid" style="margin-top: 1rem;">
+        <div class="form-group full">
+          <label for="trackRefInput">Reference Code</label>
+          <input id="trackRefInput" type="text" class="input-control" required placeholder="PT-482910" />
+        </div>
+        <div class="form-group full">
+          <label for="trackEmailInput">Email Address</label>
+          <input id="trackEmailInput" type="email" class="input-control" required placeholder="nadia.kapoor@example.com" />
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn btn-primary">Check Status</button>
+        </div>
+      </form>
+      <div id="trackResult" style="margin-top: 1.2rem;"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/app.js"></script>
+</body>
+</html>
